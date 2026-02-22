@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alexision | Trending Fashion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #7C3AED;
+            --secondary: #EC4899;
+            --accent: #06B6D4;
+            --dark: #0F172A;
+            --light: #F8FAFC;
+        }
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .font-heading {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 300% 300%;
+            animation: gradient-shift 8s ease infinite;
+        }
+        
+        @keyframes gradient-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            background-size: 300% 300%;
+            animation: gradient-shift 8s ease infinite;
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(124, 58, 237, 0.25);
+        }
+        
+        .scrollbar-hidden {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        .scrollbar-hidden::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .floating-nav {
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        }
+        
+        .trending-badge {
+            animation: pulse 2s infinite;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.7); }
+            70% { box-shadow: 0 0 0 6px rgba(236, 72, 153, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0); }
+        }
+        
+        .fire-badge {
+            background: linear-gradient(45deg, #FF6B35, #FFA62E);
+            color: white;
+        }
+        
+        .trend-up {
+            color: #10B981;
+            animation: trendUp 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes trendUp {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-2px); }
+        }
+        
+        .trend-down {
+            color: #EF4444;
+        }
+        
+        .trending-chart {
+            height: 40px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .chart-line {
+            stroke-width: 2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        
+        .chart-area {
+            fill: url(#gradient);
+        }
+        
+        .trending-number {
+            font-feature-settings: "tnum";
+        }
+        
+        .viral-tag {
+            background: linear-gradient(45deg, #FF6B35, #FFA62E, #EC4899);
+            background-size: 200% 200%;
+            animation: gradientMove 3s ease infinite;
+            color: white;
+        }
+        
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .popularity-meter {
+            height: 6px;
+            border-radius: 3px;
+            background: #E5E7EB;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .popularity-fill {
+            height: 100%;
+            border-radius: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 1.5s ease;
+        }
+        
+        .influencer-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+        }
+        
+        .influencer-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(0deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 50%);
+            z-index: 1;
+        }
+        
+        .influencer-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .live-badge {
+            animation: livePulse 1.5s infinite;
+        }
+        
+        @keyframes livePulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .trend-timeline {
+            position: relative;
+        }
+        
+        .trend-timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+        }
+        
+        .trend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 3px solid white;
+            box-shadow: 0 2px 8px rgba(124, 58, 237, 0.3);
+        }
+        
+        .view-count {
+            font-feature-settings: "tnum";
+        }
+        
+        .trend-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+        }
+        
+        .trend-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(124, 58, 237, 0.1), rgba(236, 72, 153, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1;
+        }
+        
+        .trend-card:hover::before {
+            opacity: 1;
+        }
+        
+        .trend-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .heatmap-day {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .heatmap-day:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .heatmap-0 { background: #F3F4F6; color: #6B7280; }
+        .heatmap-1 { background: #E0E7FF; color: #4F46E5; }
+        .heatmap-2 { background: #C7D2FE; color: #4F46E5; }
+        .heatmap-3 { background: #A5B4FC; color: #4F46E5; }
+        .heatmap-4 { background: #818CF8; color: white; }
+        .heatmap-5 { background: #6366F1; color: white; }
+        
+        .trend-type-chip {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .trend-type-chip::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .trend-type-chip:hover::before {
+            left: 100%;
+        }
+        
+        .trend-type-chip.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.3);
+        }
+        
+        .ai-insight-card {
+            background: linear-gradient(135deg, #0F172A, #1E293B);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ai-insight-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .ai-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .trending-now-pulse {
+            animation: scalePulse 2s infinite;
+        }
+        
+        @keyframes scalePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+    <!-- Top Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-white floating-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-10 h-10 rounded-xl gradient-bg flex items-center justify-center">
+                            <i class="fas fa-crown text-white"></i>
+                        </div>
+                        <h1 class="text-2xl font-heading font-bold gradient-text">ALEXISION</h1>
+                    </div>
+                    
+                    <!-- Desktop Navigation -->
+                    <div class="hidden lg:flex items-center ml-12 space-x-1">
+                        <a href="home.html" class="px-4 py-2 rounded-lg font-medium text-gray-700 hover:text-purple-600 hover:bg-gray-100 transition-all">
+                            <i class="fas fa-home mr-2"></i>Home
+                        </a>
+                        <a href="expole.html" class="px-4 py-2 rounded-lg font-medium text-gray-700 hover:text-purple-600 hover:bg-gray-100 transition-all">
+                            <i class="fas fa-compass mr-2"></i>Explore
+                        </a>
+                        <a href="shop.html" class="px-4 py-2 rounded-lg font-medium text-gray-700 hover:text-purple-600 hover:bg-gray-100 transition-all">
+                            <i class="fas fa-shopping-bag mr-2"></i>Shop
+                        </a>
+                        <a href="tranding.html" class="px-4 py-2 rounded-lg font-medium text-purple-700 bg-purple-50">
+                            <i class="fas fa-fire mr-2"></i>Trending
+                        </a>
+                        <a href="designers.html" class="px-4 py-2 rounded-lg font-medium text-gray-700 hover:text-purple-600 hover:bg-gray-100 transition-all">
+                            <i class="fas fa-user-friends mr-2"></i>Designers
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Right Side Actions -->
+                <div class="flex items-center space-x-4">
+                    <!-- Search Bar -->
+                    <div class="hidden md:flex items-center bg-gray-100 rounded-2xl px-4 py-2 w-64">
+                        <i class="fas fa-search text-gray-400 mr-2"></i>
+                        <input type="text" placeholder="Search trends..." class="bg-transparent w-full focus:outline-none text-sm">
+                    </div>
+                    
+                    <!-- Action Icons -->
+                    <div class="flex items-center space-x-3">
+                        <button class="relative p-2 rounded-xl hover:bg-gray-100 transition" id="trendAlertsBtn">
+                            <i class="fas fa-bell text-xl text-gray-700"></i>
+                            <span class="absolute -top-1 -right-1 bg-gradient-to-r from-rose-500 to-pink-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">8</span>
+                        </button>
+                        
+                        <button class="relative p-2 rounded-xl hover:bg-gray-100 transition">
+                            <i class="fas fa-bolt text-xl text-gray-700"></i>
+                        </button>
+                        
+                        <button class="p-2 rounded-xl hover:bg-gray-100 transition" id="liveFeedBtn">
+                            <i class="fas fa-satellite-dish text-xl text-gray-700"></i>
+                        </button>
+                        
+                        <!-- User Profile -->
+                        <div class="relative">
+                            <button class="flex items-center space-x-2 p-1 rounded-2xl hover:bg-gray-100 transition">
+                                <div class="w-10 h-10 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 flex items-center justify-center text-white font-bold">
+                                    A
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Search -->
+        <div class="lg:hidden border-t border-gray-200 py-3 px-4">
+            <div class="flex items-center bg-gray-100 rounded-2xl px-4 py-3">
+                <i class="fas fa-search text-gray-400 mr-2"></i>
+                <input type="text" placeholder="Search viral styles..." class="bg-transparent w-full focus:outline-none">
+            </div>
+        </div>
+    </nav>
+
+    <!-- Trending Page Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Page Header with Live Stats -->
+        <div class="mb-8">
+            <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between mb-6">
+                <div>
+                    <h1 class="text-3xl md:text-4xl font-heading font-bold mb-2 gradient-text">Trending Now</h1>
+                    <p class="text-gray-600">Real-time fashion trends powered by AI & social data</p>
+                </div>
+                
+                <div class="flex items-center space-x-4 mt-4 lg:mt-0">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold flex items-center">
+                            <i class="fas fa-fire text-orange-500 mr-2"></i>
+                            <span class="gradient-text trending-number" id="trendingCount">1,248</span>
+                        </div>
+                        <div class="text-sm text-gray-500">Trending Items</div>
+                    </div>
+                    <div class="h-10 w-px bg-gray-300"></div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold flex items-center">
+                            <span class="trend-up trending-number">+24%</span>
+                        </div>
+                        <div class="text-sm text-gray-500">Trend Growth</div>
+                    </div>
+                    <div class="h-10 w-px bg-gray-300"></div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold flex items-center">
+                            <span class="trending-number">4.2K</span>
+                        </div>
+                        <div class="text-sm text-gray-500">Live Views</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Trend Type Filter -->
+            <div class="flex overflow-x-auto scrollbar-hidden pb-2 space-x-3">
+                <button class="trend-type-chip active px-5 py-2.5 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-xl text-sm font-medium whitespace-nowrap">
+                    <i class="fas fa-fire mr-2"></i>All Trends
+                </button>
+                <button class="trend-type-chip px-5 py-2.5 bg-gray-100 hover:bg-gray-200 rounded-xl text-sm font-medium whitespace-nowrap">
+                    <i class="fas fa-rocket mr-2"></i>Viral Now
+                </button>
+                <button class="trend-type-chip px-5 py-2.5 bg-gray-100 hover:bg-gray-200 rounded-xl text-sm font-medium whitespace-nowrap">
+                    <i class="fas fa-arrow-trend-up mr-2"></i>Rising Fast
+                </button>
+                <button class="trend-type-chip px-5 py-2.5 bg-gray-100 hover:bg-gray-200 rounded-xl text-sm font-medium whitespace-nowrap">
+                    <i class="fas fa-crown mr-2"></i>Top Rated
+                </button>
+                <button class="trend-type-chip px-5 py-2.5 bg-gray-100 hover:bg-gray-200 rounded-xl text-sm font-medium whitespace-nowrap">
+                    <i class="fas fa-users mr-2"></i>Community Picks
+                </button>
+                <button class="trend-type-chip px-5 py-2.5 bg-gray-100 hover:bg-gray-200 rounded-xl text-sm font-medium whitespace-nowrap">
+                    <i class="fas fa-globe mr-2"></i>Global Trends
+                </button>
+                <button class="trend-type-chip px-5 py-2.5 bg-gray-100 hover:bg-gray-200 rounded-xl text-sm font-medium whitespace-nowrap">
+                    <i class="fas fa-location-dot mr-2"></i>Local Trends
+                </button>
+            </div>
+        </div>
+        
+        <!-- Trending Now Section -->
+        <div class="mb-10">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h2 class="text-xl font-heading font-bold">🔥 Trending Now</h2>
+                    <p class="text-gray-600">Most viral fashion items this hour</p>
+                </div>
+                <div class="flex items-center">
+                    <span class="text-sm text-gray-500 mr-3">Updated:</span>
+                    <span class="text-sm font-medium bg-green-100 text-green-800 px-3 py-1 rounded-full" id="updateTime">Just now</span>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <!-- Trending Item 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-gray-200 card-hover trending-now-pulse">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             class="w-full h-48 object-cover" alt="Trending Product">
+                        <div class="absolute top-4 left-4">
+                            <span class="viral-tag text-xs font-medium px-3 py-1 rounded-full">VIRAL</span>
+                        </div>
+                        <div class="absolute top-4 right-4">
+                            <button class="w-10 h-10 rounded-full glass-effect flex items-center justify-center hover:scale-110 transition">
+                                <i class="fas fa-bolt text-orange-500"></i>
+                            </button>
+                        </div>
+                        <div class="absolute bottom-4 right-4">
+                            <div class="flex items-center bg-black/70 text-white px-3 py-1 rounded-full">
+                                <i class="fas fa-eye text-xs mr-1"></i>
+                                <span class="text-xs font-medium view-count">24.8K</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-start justify-between mb-3">
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Neon Streetwear Set</h4>
+                                <p class="text-gray-500 text-sm">By Urban Vibes • 2.4K likes</p>
+                            </div>
+                            <div class="text-right">
+                                <div class="flex items-center text-green-500">
+                                    <i class="fas fa-arrow-up text-sm mr-1"></i>
+                                    <span class="text-sm font-bold">+342%</span>
+                                </div>
+                                <div class="text-xs text-gray-500">Trending</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <div class="flex items-center justify-between text-sm mb-1">
+                                <span class="text-gray-600">Popularity</span>
+                                <span class="font-medium">92%</span>
+                            </div>
+                            <div class="popularity-meter">
+                                <div class="popularity-fill" style="width: 92%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 flex items-center justify-center text-white text-xs font-bold mr-2">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-500">Worn by</p>
+                                    <p class="text-sm font-medium">@trendsetter_alex</p>
+                                </div>
+                            </div>
+                            <button class="px-4 py-2 bg-purple-100 text-purple-700 rounded-lg font-medium hover:bg-purple-200 transition">
+                                View Trend
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Trending Item 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-gray-200 card-hover">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             class="w-full h-48 object-cover" alt="Trending Product">
+                        <div class="absolute top-4 left-4">
+                            <span class="fire-badge text-xs font-medium px-3 py-1 rounded-full">🔥 TRENDING</span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-start justify-between mb-3">
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Sustainable Linen Dress</h4>
+                                <p class="text-gray-500 text-sm">By EcoChic • 1.8K saves</p>
+                            </div>
+                            <div class="text-right">
+                                <div class="flex items-center text-green-500">
+                                    <i class="fas fa-arrow-up text-sm mr-1"></i>
+                                    <span class="text-sm font-bold">+218%</span>
+                                </div>
+                                <div class="text-xs text-gray-500">Rising Fast</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <div class="flex items-center justify-between text-sm mb-1">
+                                <span class="text-gray-600">Engagement</span>
+                                <span class="font-medium">87%</span>
+                            </div>
+                            <div class="popularity-meter">
+                                <div class="popularity-fill" style="width: 87%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-3">
+                            <div class="flex-1">
+                                <div class="text-xs text-gray-500 mb-1">Trend Cities</div>
+                                <div class="flex items-center">
+                                    <span class="text-xs bg-gray-100 px-2 py-1 rounded mr-1">NYC</span>
+                                    <span class="text-xs bg-gray-100 px-2 py-1 rounded mr-1">LA</span>
+                                    <span class="text-xs bg-gray-100 px-2 py-1 rounded">LON</span>
+                                </div>
+                            </div>
+                            <button class="px-4 py-2 bg-gray-100 rounded-lg font-medium hover:bg-gray-200 transition">
+                                <i class="fas fa-chart-line"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Trending Item 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-gray-200 card-hover">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1536766820879-059fec98ec0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             class="w-full h-48 object-cover" alt="Trending Product">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-gradient-to-r from-cyan-500 to-blue-500 text-white text-xs font-medium px-3 py-1 rounded-full">BREAKOUT</span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-start justify-between mb-3">
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Oversized Blazer Trend</h4>
+                                <p class="text-gray-500 text-sm">By Milano • 3.2K shares</p>
+                            </div>
+                            <div class="text-right">
+                                <div class="flex items-center text-green-500">
+                                    <i class="fas fa-arrow-up text-sm mr-1"></i>
+                                    <span class="text-sm font-bold">+189%</span>
+                                </div>
+                                <div class="text-xs text-gray-500">24h Trend</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Trend Chart Mini -->
+                        <div class="mb-4">
+                            <div class="flex items-center justify-between text-sm mb-2">
+                                <span class="text-gray-600">Trend Performance</span>
+                                <span class="font-medium">Strong ↗</span>
+                            </div>
+                            <div class="trending-chart">
+                                <svg viewBox="0 0 100 20" class="w-full h-full">
+                                    <defs>
+                                        <linearGradient id="gradient1" x1="0%" y1="0%" x2="0%" y2="100%">
+                                            <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.3" />
+                                            <stop offset="100%" stop-color="#7C3AED" stop-opacity="0" />
+                                        </linearGradient>
+                                    </defs>
+                                    <path class="chart-area" d="M0,20 L10,15 L20,10 L30,12 L40,5 L50,8 L60,3 L70,7 L80,2 L90,5 L100,0 L100,20 Z" fill="url(#gradient1)"/>
+                                    <path class="chart-line" d="M0,20 L10,15 L20,10 L30,12 L40,5 L50,8 L60,3 L70,7 L80,2 L90,5 L100,0" stroke="#7C3AED" stroke-width="1.5"/>
+                                </svg>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="text-xs text-gray-500">Tags</div>
+                                <div class="flex items-center mt-1">
+                                    <span class="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded mr-1">#StreetStyle</span>
+                                    <span class="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded">#FashionWeek</span>
+                                </div>
+                            </div>
+                            <button class="px-4 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-lg font-medium hover:shadow-lg transition">
+                                Join Trend
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Trend Heatmap & Stats -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-10">
+            <!-- Trend Heatmap -->
+            <div class="lg:col-span-2 bg-white rounded-2xl p-6 border border-gray-200">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h3 class="font-heading font-bold text-lg mb-1">Trend Heatmap</h3>
+                        <p class="text-gray-600 text-sm">Weekly trend activity by day</p>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="text-sm text-gray-500 mr-3">This Week</span>
+                        <div class="flex items-center">
+                            <div class="w-3 h-3 rounded-full bg-gray-200 mr-1"></div>
+                            <span class="text-xs mr-3">Low</span>
+                            <div class="w-3 h-3 rounded-full bg-purple-600 mr-1"></div>
+                            <span class="text-xs">High</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <div class="grid grid-cols-7 gap-2">
+                        <div class="text-center">
+                            <div class="heatmap-day heatmap-5">M</div>
+                            <div class="text-xs text-gray-500 mt-1">High</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="heatmap-day heatmap-4">T</div>
+                            <div class="text-xs text-gray-500 mt-1">High</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="heatmap-day heatmap-3">W</div>
+                            <div class="text-xs text-gray-500 mt-1">Med</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="heatmap-day heatmap-2">T</div>
+                            <div class="text-xs text-gray-500 mt-1">Med</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="heatmap-day heatmap-1">F</div>
+                            <div class="text-xs text-gray-500 mt-1">Low</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="heatmap-day heatmap-0">S</div>
+                            <div class="text-xs text-gray-500 mt-1">Low</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="heatmap-day heatmap-4">S</div>
+                            <div class="text-xs text-gray-500 mt-1">High</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="font-medium">Top Trending Categories</h4>
+                        <span class="text-sm text-gray-500">Last 7 days</span>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex items-center justify-between text-sm mb-1">
+                                <span>Streetwear</span>
+                                <span class="font-medium">+42%</span>
+                            </div>
+                            <div class="popularity-meter">
+                                <div class="popularity-fill" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex items-center justify-between text-sm mb-1">
+                                <span>Minimalist</span>
+                                <span class="font-medium">+38%</span>
+                            </div>
+                            <div class="popularity-meter">
+                                <div class="popularity-fill" style="width: 78%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex items-center justify-between text-sm mb-1">
+                                <span>Sustainable Fashion</span>
+                                <span class="font-medium">+35%</span>
+                            </div>
+                            <div class="popularity-meter">
+                                <div class="popularity-fill" style="width: 72%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex items-center justify-between text-sm mb-1">
+                                <span>Vintage Revival</span>
+                                <span class="font-medium">+28%</span>
+                            </div>
+                            <div class="popularity-meter">
+                                <div class="popularity-fill" style="width: 65%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex items-center justify-between text-sm mb-1">
+                                <span>Athleisure</span>
+                                <span class="font-medium">+24%</span>
+                            </div>
+                            <div class="popularity-meter">
+                                <div class="popularity-fill" style="width: 58%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- AI Trend Insights -->
+            <div class="ai-insight-card rounded-2xl p-6">
+                <div class="ai-content">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 flex items-center justify-center mr-4">
+                            <i class="fas fa-robot text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-bold text-lg mb-1">AI Trend Insights</h3>
+                            <p class="text-gray-300 text-sm">Powered by real-time data</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-5">
+                        <div class="p-4 bg-white/10 rounded-xl">
+                            <div class="flex items-center mb-2">
+                                <i class="fas fa-lightbulb text-yellow-400 mr-2"></i>
+                                <span class="font-medium">Prediction</span>
+                            </div>
+                            <p class="text-sm text-gray-200">Oversized blazers will dominate Fall 2023 street style, with a projected +65% growth.</p>
+                        </div>
+                        
+                        <div class="p-4 bg-white/10 rounded-xl">
+                            <div class="flex items-center mb-2">
+                                <i class="fas fa-chart-line text-green-400 mr-2"></i>
+                                <span class="font-medium">Emerging Trend</span>
+                            </div>
+                            <p class="text-sm text-gray-200">"Techwear" searches increased by 320% this month, watch this space.</p>
+                        </div>
+                        
+                        <div class="p-4 bg-white/10 rounded-xl">
+                            <div class="flex items-center mb-2">
+                                <i class="fas fa-exclamation-triangle text-orange-400 mr-2"></i>
+                                <span class="font-medium">Declining</span>
+                            </div>
+                            <p class="text-sm text-gray-200">Skinny jeans interest down 42% as wider fits gain popularity.</p>
+                        </div>
+                        
+                        <div class="p-4 bg-white/10 rounded-xl">
+                            <div class="flex items-center mb-2">
+                                <i class="fas fa-globe text-cyan-400 mr-2"></i>
+                                <span class="font-medium">Global Hotspot</span>
+                            </div>
+                            <p class="text-sm text-gray-200">Seoul is currently the #1 trendsetting city for streetwear.</p>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full mt-6 py-3 bg-white/20 hover:bg-white/30 text-white rounded-xl font-medium transition flex items-center justify-center">
+                        <i class="fas fa-sync-alt mr-2"></i> Refresh Insights
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Trending Influencers -->
+        <div class="mb-10">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h2 class="text-xl font-heading font-bold">👑 Trending Influencers</h2>
+                    <p class="text-gray-600">Style leaders setting trends right now</p>
+                </div>
+                <a href="#" class="text-sm text-purple-600 font-medium">View all →</a>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Influencer 1 -->
+                <div class="influencer-card h-64 flex items-end p-6" 
+                     style="background-image: url('https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'); background-size: cover; background-position: center;">
+                    <div class="influencer-content text-white">
+                        <div class="flex items-center justify-between mb-3">
+                            <div>
+                                <h4 class="font-bold text-lg">Chloe Styles</h4>
+                                <p class="text-white/90 text-sm">@chloefashion</p>
+                            </div>
+                            <span class="live-badge bg-red-500 text-white text-xs px-2 py-1 rounded-full">LIVE</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between text-sm">
+                            <div class="flex items-center">
+                                <i class="fas fa-users mr-1"></i>
+                                <span class="view-count">128K</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-bolt mr-1"></i>
+                                <span class="view-count">24</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-chart-line mr-1"></i>
+                                <span class="trend-up">+18%</span>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full mt-4 py-2 bg-white text-gray-900 rounded-lg font-medium hover:bg-gray-100 transition">
+                            Follow
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Influencer 2 -->
+                <div class="influencer-card h-64 flex items-end p-6"
+                     style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'); background-size: cover; background-position: center;">
+                    <div class="influencer-content text-white">
+                        <div class="flex items-center justify-between mb-3">
+                            <div>
+                                <h4 class="font-bold text-lg">Marcus Chen</h4>
+                                <p class="text-white/90 text-sm">@marcusstreet</p>
+                            </div>
+                            <span class="bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs px-2 py-1 rounded-full">TRENDING</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between text-sm">
+                            <div class="flex items-center">
+                                <i class="fas fa-users mr-1"></i>
+                                <span class="view-count">89K</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-bolt mr-1"></i>
+                                <span class="view-count">18</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-chart-line mr-1"></i>
+                                <span class="trend-up">+32%</span>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full mt-4 py-2 bg-white text-gray-900 rounded-lg font-medium hover:bg-gray-100 transition">
+                            Follow
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Influencer 3 -->
+                <div class="influencer-card h-64 flex items-end p-6"
+                     style="background-image: url('https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'); background-size: cover; background-position: center;">
+                    <div class="influencer-content text-white">
+                        <div class="flex items-center justify-between mb-3">
+                            <div>
+                                <h4 class="font-bold text-lg">Sophia Rae</h4>
+                                <p class="text-white/90 text-sm">@sophiaminimal</p>
+                            </div>
+                            <span class="bg-gradient-to-r from-cyan-500 to-blue-500 text-white text-xs px-2 py-1 rounded-full">RISING</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between text-sm">
+                            <div class="flex items-center">
+                                <i class="fas fa-users mr-1"></i>
+                                <span class="view-count">42K</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-bolt mr-1"></i>
+                                <span class="view-count">9</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-chart-line mr-1"></i>
+                                <span class="trend-up">+56%</span>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full mt-4 py-2 bg-white text-gray-900 rounded-lg font-medium hover:bg-gray-100 transition">
+                            Follow
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Influencer 4 -->
+                <div class="influencer-card h-64 flex items-end p-6"
+                     style="background-image: url('https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'); background-size: cover; background-position: center;">
+                    <div class="influencer-content text-white">
+                        <div class="flex items-center justify-between mb-3">
+                            <div>
+                                <h4 class="font-bold text-lg">James Wilson</h4>
+                                <p class="text-white/90 text-sm">@jamesluxury</p>
+                            </div>
+                            <span class="bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xs px-2 py-1 rounded-full">TOP 10</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between text-sm">
+                            <div class="flex items-center">
+                                <i class="fas fa-users mr-1"></i>
+                                <span class="view-count">210K</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-bolt mr-1"></i>
+                                <span class="view-count">47</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-chart-line mr-1"></i>
+                                <span class="trend-up">+12%</span>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full mt-4 py-2 bg-white text-gray-900 rounded-lg font-medium hover:bg-gray-100 transition">
+                            Follow
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Trend Timeline -->
+        <div class="mb-12">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h2 class="text-xl font-heading font-bold">📈 Trend Timeline</h2>
+                    <p class="text-gray-600">How trends evolved over the past week</p>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <button class="text-sm px-4 py-2 bg-gray-100 rounded-lg hover:bg-gray-200 transition">Week</button>
+                    <button class="text-sm px-4 py-2 bg-purple-100 text-purple-700 rounded-lg hover:bg-purple-200 transition">Month</button>
+                    <button class="text-sm px-4 py-2 bg-gray-100 rounded-lg hover:bg-gray-200 transition">Year</button>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-2xl p-6 border border-gray-200">
+                <div class="trend-timeline">
+                    <!-- Timeline Item 1 -->
+                    <div class="flex items-start mb-8">
+                        <div class="relative mr-8">
+                            <div class="trend-dot"></div>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="font-bold">Oversized Blazers go viral</h4>
+                                <span class="text-sm text-gray-500">3 days ago</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-3">Started by @chloefashion's Instagram post that received 24K likes in 2 hours.</p>
+                            <div class="flex items-center">
+                                <span class="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded mr-2">+320% growth</span>
+                                <span class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded">48K mentions</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Timeline Item 2 -->
+                    <div class="flex items-start mb-8">
+                        <div class="relative mr-8">
+                            <div class="trend-dot"></div>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="font-bold">Sustainable linen trend peaks</h4>
+                                <span class="text-sm text-gray-500">5 days ago</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-3">Featured in Vogue's sustainability issue, driving searches up 180%.</p>
+                            <div class="flex items-center">
+                                <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded mr-2">Eco-friendly</span>
+                                <span class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded">Top 5 trend</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Timeline Item 3 -->
+                    <div class="flex items-start">
+                        <div class="relative mr-8">
+                            <div class="trend-dot"></div>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="font-bold">Neon streetwear breakout</h4>
+                                <span class="text-sm text-gray-500">1 week ago</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-3">Started as niche trend, now featured in major fashion week shows.</p>
+                            <div class="flex items-center">
+                                <span class="text-xs bg-pink-100 text-pink-700 px-2 py-1 rounded mr-2">Youth trend</span>
+                                <span class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded">Global adoption</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Trending Locations -->
+        <div class="mb-12">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h2 class="text-xl font-heading font-bold">📍 Trending Locations</h2>
+                    <p class="text-gray-600">Where trends are happening globally</p>
+                </div>
+                <div class="text-sm text-gray-500">
+                    <i class="fas fa-globe mr-1"></i> Global Heatmap
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Location 1 -->
+                <div class="bg-white rounded-2xl p-6 border border-gray-200 card-hover">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center mr-4">
+                            <i class="fas fa-city text-white"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">New York</h4>
+                            <p class="text-gray-500 text-sm">USA</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex items-center justify-between text-sm mb-1">
+                                <span class="text-gray-600">Trend Score</span>
+                                <span class="font-medium">9.2/10</span>
+                            </div>
+                            <div class="popularity-meter">
+                                <div class="popularity-fill" style="width: 92%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600">Active Trends</span>
+                            <span class="font-medium">24</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600">Influencers</span>
+                            <span class="font-medium">128</span>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full mt-4 py-2 bg-gray-100 rounded-lg font-medium hover:bg-gray-200 transition">
+                        Explore NYC Trends
+                    </button>
+                </div>
+                
+                <!-- Location 2 -->
+                <div class="bg-white rounded-2xl p-6 border border-gray-200 card-hover">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 flex items-center justify-center mr-4">
+                            <i class="fas fa-city text-white"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Seoul</h4>
+                            <p class="text-gray-500 text-sm">South Korea</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex items-center justify-between text-sm mb-1">
+                                <span class="text-gray-600">Trend Score</span>
+                                <span class="font-medium">9.8/10</span>
+                            </div>
+                            <div class="popularity-meter">
+                                <div class="popularity-fill" style="width: 98%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600">Active Trends</span>
+                            <span class="font-medium">32</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600">Influencers</span>
+                            <span class="font-medium">96</span>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full mt-4 py-2 bg-gray-100 rounded-lg font-medium hover:bg-gray-200 transition">
+                        Explore Seoul Trends
+                    </button>
+                </div>
+                
+                <!-- Location 3 -->
+                <div class="bg-white rounded-2xl p-6 border border-gray-200 card-hover">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 flex items-center justify-center mr-4">
+                            <i class="fas fa-city text-white"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">London</h4>
+                            <p class="text-gray-500 text-sm">UK</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex items-center justify-between text-sm mb-1">
+                                <span class="text-gray-600">Trend Score</span>
+                                <span class="font-medium">8.7/10</span>
+                            </div>
+                            <div class="popularity-meter">
+                                <div class="popularity-fill" style="width: 87%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600">Active Trends</span>
+                            <span class="font-medium">19</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600">Influencers</span>
+                            <span class="font-medium">84</span>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full mt-4 py-2 bg-gray-100 rounded-lg font-medium hover:bg-gray-200 transition">
+                        Explore London Trends
+                    </button>
+                </div>
+                
+                <!-- Location 4 -->
+                <div class="bg-white rounded-2xl p-6 border border-gray-200 card-hover">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-r from-emerald-500 to-green-500 flex items-center justify-center mr-4">
+                            <i class="fas fa-city text-white"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Tokyo</h4>
+                            <p class="text-gray-500 text-sm">Japan</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex items-center justify-between text-sm mb-1">
+                                <span class="text-gray-600">Trend Score</span>
+                                <span class="font-medium">9.5/10</span>
+                            </div>
+                            <div class="popularity-meter">
+                                <div class="popularity-fill" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600">Active Trends</span>
+                            <span class="font-medium">28</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600">Influencers</span>
+                            <span class="font-medium">112</span>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full mt-4 py-2 bg-gray-100 rounded-lg font-medium hover:bg-gray-200 transition">
+                        Explore Tokyo Trends
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Trend Prediction -->
+        <div class="mb-12 bg-gradient-to-r from-purple-600 to-indigo-600 rounded-2xl p-8 text-white relative overflow-hidden">
+            <div class="relative z-10">
+                <div class="flex flex-col lg:flex-row items-center justify-between">
+                    <div class="mb-6 lg:mb-0 lg:mr-8">
+                        <span class="bg-white/20 text-white text-sm font-medium px-4 py-1.5 rounded-full">TREND PREDICTION</span>
+                        <h3 class="text-2xl font-bold mt-4 mb-2">What's Next in Fashion?</h3>
+                        <p class="text-white/90 mb-6">Our AI predicts techwear and sustainable materials will dominate Q4 2023.</p>
+                        
+                        <div class="flex items-center space-x-4">
+                            <button class="px-6 py-3 bg-white text-purple-700 font-semibold rounded-xl hover:bg-gray-100 transition">
+                                View Predictions
+                            </button>
+                            <button class="px-6 py-3 bg-white/20 text-white font-semibold rounded-xl hover:bg-white/30 transition">
+                                <i class="fas fa-download mr-2"></i> Report
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="relative">
+                        <div class="w-64 h-64 rounded-2xl overflow-hidden border-4 border-white shadow-xl">
+                            <div class="w-full h-full bg-gradient-to-br from-cyan-500 to-blue-500 flex items-center justify-center">
+                                <div class="text-center text-white">
+                                    <div class="text-5xl font-bold mb-2">Q4</div>
+                                    <div class="text-xl">2023</div>
+                                    <div class="mt-4 text-sm">Trend Forecast</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute -bottom-4 -right-4 w-32 h-32 rounded-2xl overflow-hidden border-4 border-white shadow-xl bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center">
+                            <div class="text-center text-white">
+                                <div class="text-2xl font-bold">+65%</div>
+                                <div class="text-xs">Growth</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute -right-12 -bottom-12 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-10">
+                <!-- Company Info -->
+                <div class="lg:col-span-2">
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 rounded-xl gradient-bg flex items-center justify-center mr-3">
+                            <i class="fas fa-crown text-white"></i>
+                        </div>
+                        <h2 class="text-2xl font-heading font-bold">ALEXISION</h2>
+                    </div>
+                    <p class="text-gray-400 mb-6 max-w-md">
+                        AI-powered fashion discovery platform. Personalizing your style journey with cutting-edge technology and curated collections.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-gray-700 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-gray-700 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-gray-700 transition">
+                            <i class="fab fa-pinterest"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-gray-700 transition">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-heading font-bold text-lg mb-6">Shop</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Women's Fashion</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Men's Fashion</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Accessories</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Shoes & Footwear</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">New Arrivals</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Company -->
+                <div>
+                    <h4 class="font-heading font-bold text-lg mb-6">Company</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Careers</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Press & Media</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Sustainability</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Affiliate Program</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Support -->
+                <div>
+                    <h4 class="font-heading font-bold text-lg mb-6">Support</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Help Center</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Contact Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Shipping Info</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Returns & Exchanges</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Size Guide</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Divider -->
+            <div class="border-t border-gray-800 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <div class="text-gray-500 text-sm mb-4 md:mb-0">
+                        © 2023 Alexision. All rights reserved.
+                    </div>
+                    
+                    <div class="flex space-x-6 text-sm">
+                        <a href="#" class="text-gray-500 hover:text-white transition">Privacy Policy</a>
+                        <a href="#" class="text-gray-500 hover:text-white transition">Terms of Service</a>
+                        <a href="#" class="text-gray-500 hover:text-white transition">Cookie Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Trend Alert Modal -->
+    <div id="trendAlertModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-[60] p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto compare-modal">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-heading font-bold">Trend Alerts</h3>
+                    <button class="text-gray-500 hover:text-gray-700" onclick="closeTrendAlertModal()">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <div class="space-y-4 mb-6">
+                    <!-- Alert 1 -->
+                    <div class="p-4 border border-gray-200 rounded-xl">
+                        <div class="flex items-start justify-between mb-2">
+                            <div>
+                                <h4 class="font-bold">Oversized Blazers</h4>
+                                <p class="text-gray-600 text-sm">+24% trend growth</p>
+                            </div>
+                            <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">NEW</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-3">This trend is growing rapidly in your location.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-gray-500">Alert: 15 min ago</span>
+                            <button class="text-xs text-purple-600 hover:text-purple-800">Mute</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Alert 2 -->
+                    <div class="p-4 border border-gray-200 rounded-xl">
+                        <div class="flex items-start justify-between mb-2">
+                            <div>
+                                <h4 class="font-bold">Sustainable Linen</h4>
+                                <p class="text-gray-600 text-sm">+18% engagement</p>
+                            </div>
+                            <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">RISING</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-3">Popular among your followed influencers.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-gray-500">Alert: 1 hour ago</span>
+                            <button class="text-xs text-purple-600 hover:text-purple-800">Mute</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex justify-between">
+                    <button class="px-6 py-3 bg-gray-100 text-gray-800 rounded-xl font-medium hover:bg-gray-200 transition">
+                        Clear All
+                    </button>
+                    <button class="px-6 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-xl font-medium hover:shadow-lg transition">
+                        Manage Alerts
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Update time display
+            function updateTimeDisplay() {
+                const now = new Date();
+                const options = { hour: '2-digit', minute: '2-digit' };
+                const timeString = now.toLocaleTimeString([], options);
+                document.getElementById('updateTime').textContent = `Updated: ${timeString}`;
+            }
+            
+            updateTimeDisplay();
+            setInterval(updateTimeDisplay, 60000); // Update every minute
+            
+            // Animated trending count
+            function animateTrendingCount() {
+                const countElement = document.getElementById('trendingCount');
+                if (!countElement) return;
+                
+                let count = 1248;
+                const target = 1248 + Math.floor(Math.random() * 50);
+                const interval = setInterval(() => {
+                    if (count >= target) {
+                        clearInterval(interval);
+                        return;
+                    }
+                    count += Math.floor(Math.random() * 5) + 1;
+                    if (count > target) count = target;
+                    countElement.textContent = count.toLocaleString();
+                }, 100);
+                
+                // Update every 30 seconds
+                setInterval(() => {
+                    const newTarget = 1248 + Math.floor(Math.random() * 100);
+                    animateToTarget(countElement, parseInt(countElement.textContent.replace(/,/g, '')), newTarget);
+                }, 30000);
+            }
+            
+            function animateToTarget(element, current, target) {
+                const step = Math.max(1, Math.floor(Math.abs(target - current) / 20));
+                const interval = setInterval(() => {
+                    if (current < target) {
+                        current += step;
+                        if (current > target) current = target;
+                    } else if (current > target) {
+                        current -= step;
+                        if (current < target) current = target;
+                    }
+                    
+                    element.textContent = current.toLocaleString();
+                    
+                    if (current === target) {
+                        clearInterval(interval);
+                    }
+                }, 50);
+            }
+            
+            animateTrendingCount();
+            
+            // Trend type chips
+            document.querySelectorAll('.trend-type-chip').forEach(chip => {
+                chip.addEventListener('click', function() {
+                    document.querySelectorAll('.trend-type-chip').forEach(c => c.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const trendType = this.textContent.trim();
+                    showToast(`Showing: ${trendType}`);
+                    
+                    // Simulate loading new trends
+                    const trendingCards = document.querySelectorAll('.trending-now-pulse');
+                    trendingCards.forEach(card => {
+                        card.style.opacity = '0.5';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                        }, 300);
+                    });
+                });
+            });
+            
+            // Trend alert button
+            const trendAlertsBtn = document.getElementById('trendAlertsBtn');
+            const trendAlertModal = document.getElementById('trendAlertModal');
+            
+            if (trendAlertsBtn && trendAlertModal) {
+                trendAlertsBtn.addEventListener('click', function() {
+                    trendAlertModal.classList.remove('hidden');
+                    trendAlertModal.classList.add('flex');
+                    
+                    // Update badge
+                    const badge = this.querySelector('span');
+                    if (badge) {
+                        badge.textContent = '0';
+                        badge.style.display = 'none';
+                    }
+                });
+            }
+            
+            // Live feed button
+            const liveFeedBtn = document.getElementById('liveFeedBtn');
+            if (liveFeedBtn) {
+                liveFeedBtn.addEventListener('click', function() {
+                    showToast('Connecting to live trend feed...');
+                    
+                    // Simulate live data update
+                    setTimeout(() => {
+                        showToast('Live feed connected! 248 new trends detected.');
+                        
+                        // Update trending count
+                        const countElement = document.getElementById('trendingCount');
+                        const current = parseInt(countElement.textContent.replace(/,/g, ''));
+                        animateToTarget(countElement, current, current + 248);
+                    }, 1000);
+                });
+            }
+            
+            // Heatmap day interaction
+            document.querySelectorAll('.heatmap-day').forEach(day => {
+                day.addEventListener('click', function() {
+                    const dayName = this.textContent;
+                    const intensity = this.classList[1].replace('heatmap-', '');
+                    const intensityText = ['Very Low', 'Low', 'Medium', 'High', 'Very High'][intensity] || 'Unknown';
+                    
+                    showToast(`${dayName} trend activity: ${intensityText}`);
+                });
+            });
+            
+            // Follow buttons
+            document.querySelectorAll('.influencer-card button').forEach(btn => {
+                if (btn.textContent.includes('Follow')) {
+                    btn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        const influencerCard = this.closest('.influencer-card');
+                        const influencerName = influencerCard.querySelector('h4').textContent;
+                        
+                        if (this.textContent === 'Follow') {
+                            this.textContent = 'Following';
+                            this.classList.remove('bg-white', 'text-gray-900');
+                            this.classList.add('bg-green-100', 'text-green-800');
+                            showToast(`Now following ${influencerName}`);
+                        } else {
+                            this.textContent = 'Follow';
+                            this.classList.remove('bg-green-100', 'text-green-800');
+                            this.classList.add('bg-white', 'text-gray-900');
+                            showToast(`Unfollowed ${influencerName}`);
+                        }
+                    });
+                }
+            });
+            
+            // View trend buttons
+            document.querySelectorAll('button:contains("View Trend")').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const trendCard = this.closest('.card-hover');
+                    const trendName = trendCard.querySelector('h4').textContent;
+                    
+                    showToast(`Opening trend analysis for: ${trendName}`);
+                    // In real app, this would navigate to trend detail page
+                });
+            });
+            
+            // Join trend buttons
+            document.querySelectorAll('button:contains("Join Trend")').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const trendCard = this.closest('.card-hover');
+                    const trendName = trendCard.querySelector('h4').textContent;
+                    
+                    showToast(`Joining trend: ${trendName}`);
+                    
+                    // Animate button
+                    this.innerHTML = '<i class="fas fa-check mr-2"></i> Joined';
+                    this.classList.remove('from-purple-600', 'to-indigo-600');
+                    this.classList.add('bg-green-100', 'text-green-800');
+                    
+                    setTimeout(() => {
+                        this.innerHTML = 'Join Trend';
+                        this.classList.remove('bg-green-100', 'text-green-800');
+                        this.classList.add('bg-gradient-to-r', 'from-purple-600', 'to-indigo-600', 'text-white');
+                    }, 2000);
+                });
+            });
+            
+            // Explore location buttons
+            document.querySelectorAll('button:contains("Explore")').forEach(btn => {
+                if (btn.textContent.includes('Trends')) {
+                    btn.addEventListener('click', function() {
+                        const locationCard = this.closest('.card-hover');
+                        const locationName = locationCard.querySelector('h4').textContent;
+                        
+                        showToast(`Exploring trends in ${locationName}`);
+                        // In real app, this would filter trends by location
+                    });
+                }
+            });
+            
+            // Refresh insights button
+            const refreshBtn = document.querySelector('button:contains("Refresh Insights")');
+            if (refreshBtn) {
+                refreshBtn.addEventListener('click', function() {
+                    this.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Refreshing...';
+                    this.disabled = true;
+                    
+                    setTimeout(() => {
+                        showToast('AI insights refreshed with new data!');
+                        this.innerHTML = '<i class="fas fa-sync-alt mr-2"></i> Refresh Insights';
+                        this.disabled = false;
+                    }, 1500);
+                });
+            }
+            
+            // View predictions button
+            const predictionsBtn = document.querySelector('button:contains("View Predictions")');
+            if (predictionsBtn) {
+                predictionsBtn.addEventListener('click', function() {
+                    showToast('Loading trend predictions...');
+                });
+            }
+            
+            // Download report button
+            const reportBtn = document.querySelector('button:contains("Report")');
+            if (reportBtn) {
+                reportBtn.addEventListener('click', function() {
+                    showToast('Downloading trend report...');
+                });
+            }
+            
+            // Timeline period buttons
+            document.querySelectorAll('.trend-timeline + div button').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.trend-timeline + div button').forEach(b => {
+                        b.classList.remove('bg-purple-100', 'text-purple-700');
+                        b.classList.add('bg-gray-100', 'text-gray-800');
+                    });
+                    
+                    this.classList.remove('bg-gray-100', 'text-gray-800');
+                    this.classList.add('bg-purple-100', 'text-purple-700');
+                    
+                    const period = this.textContent;
+                    showToast(`Showing trends for: ${period}`);
+                });
+            });
+            
+            // Simulate real-time updates
+            setInterval(() => {
+                // Randomly update some trending metrics
+                const trendingNumbers = document.querySelectorAll('.trend-up, .view-count');
+                trendingNumbers.forEach(element => {
+                    if (Math.random() > 0.7) {
+                        const current = element.textContent;
+                        if (current.includes('%')) {
+                            const num = parseInt(current.replace('+', '').replace('%', ''));
+                            const change = Math.floor(Math.random() * 5) + 1;
+                            element.textContent = `+${num + change}%`;
+                        } else if (current.includes('K')) {
+                            const num = parseFloat(current.replace('K', ''));
+                            const change = (Math.random() * 0.5).toFixed(1);
+                            element.textContent = `${(num + parseFloat(change)).toFixed(1)}K`;
+                        }
+                    }
+                });
+            }, 10000); // Every 10 seconds
+        });
+        
+        // Toast notification function
+        function showToast(message) {
+            // Remove existing toast
+            const existingToast = document.querySelector('.custom-toast');
+            if (existingToast) existingToast.remove();
+            
+            // Create toast
+            const toast = document.createElement('div');
+            toast.className = 'custom-toast fixed bottom-24 right-6 bg-gray-900 text-white px-6 py-3 rounded-xl shadow-2xl z-50 max-w-sm';
+            toast.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas fa-bolt text-yellow-400 mr-3"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            // Animate in
+            toast.style.opacity = '0';
+            toast.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                toast.style.transition = 'opacity 0.3s, transform 0.3s';
+                toast.style.opacity = '1';
+                toast.style.transform = 'translateY(0)';
+            }, 10);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    if (toast.parentNode) {
+                        toast.parentNode.removeChild(toast);
+                    }
+                }, 300);
+            }, 3000);
+        }
+        
+        // Close trend alert modal function
+        function closeTrendAlertModal() {
+            const modal = document.getElementById('trendAlertModal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+        
+        // Add CSS for animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes pulse {
+                0%, 100% { opacity: 1; }
+                50% { opacity: 0.7; }
+            }
+            
+            .custom-toast {
+                animation: slideInRight 0.3s ease;
+            }
+            
+            @keyframes slideInRight {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            
+            .fa-spinner {
+                animation: spin 1s linear infinite;
+            }
+            
+            @keyframes spin {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Initialize random trending data
+        window.addEventListener('load', function() {
+            // Randomize initial view counts
+            document.querySelectorAll('.view-count').forEach(element => {
+                if (!element.textContent.includes('K')) return;
+                
+                const base = parseFloat(element.textContent.replace('K', ''));
+                const random = base + (Math.random() * 2 - 1); // +/- 1K
+                element.textContent = random.toFixed(1) + 'K';
+            });
+            
+            // Randomize trend percentages
+            document.querySelectorAll('.trend-up').forEach(element => {
+                const base = parseInt(element.textContent.replace('+', '').replace('%', ''));
+                const random = Math.max(5, Math.min(50, base + Math.floor(Math.random() * 10) - 5));
+                element.textContent = `+${random}%`;
+            });
+        });
+    </script>
+</body>
+</html>

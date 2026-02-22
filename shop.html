@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alexision | Shop Fashion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #7C3AED;
+            --secondary: #EC4899;
+            --accent: #06B6D4;
+            --dark: #0F172A;
+            --light: #F8FAFC;
+        }
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .font-heading {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 300% 300%;
+            animation: gradient-shift 8s ease infinite;
+        }
+        
+        @keyframes gradient-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            background-size: 300% 300%;
+            animation: gradient-shift 8s ease infinite;
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(124, 58, 237, 0.25);
+        }
+        
+        .scrollbar-hidden {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        .scrollbar-hidden::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .floating-nav {
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        }
+        
+        .category-chip {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .category-chip::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .category-chip:hover::before {
+            left: 100%;
+        }
+        
+        .category-chip.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.3);
+        }
+        
+        .brand-logo {
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+        
+        .brand-logo:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+            transform: scale(1.05);
+        }
+        
+        .price-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            z-index: 10;
+        }
+        
+        .product-image-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+        
+        .product-image-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(0deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0) 30%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .product-image-container:hover::after {
+            opacity: 1;
+        }
+        
+        .quick-view-btn {
+            position: absolute;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 20;
+        }
+        
+        .card-hover:hover .quick-view-btn {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+        
+        .color-option {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .color-option:hover {
+            transform: scale(1.2);
+        }
+        
+        .color-option.selected {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.2);
+        }
+        
+        .size-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #E5E7EB;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .size-option:hover {
+            border-color: var(--primary);
+        }
+        
+        .size-option.selected {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .wishlist-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .wishlist-btn.active {
+            color: #EC4899;
+            transform: scale(1.1);
+        }
+        
+        .compare-btn {
+            position: relative;
+        }
+        
+        .compare-modal {
+            animation: slideUp 0.3s ease;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .collection-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+        }
+        
+        .collection-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.7) 100%);
+        }
+        
+        .discount-tag {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 10% 50%);
+        }
+        
+        .trending-badge {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.7); }
+            70% { box-shadow: 0 0 0 6px rgba(236, 72, 153, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0); }
+        }
+        
+        .deal-countdown {
+            font-feature-settings: "tnum";
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+    <!-- Top Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-white floating-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-10 h-10 rounded-xl gradient-bg flex items-center justify-center">
+                            <i class="fas fa-crown text-white"></i>
+                        </div>
+                        <h1 class="text-2xl font-heading font-bold gradient-text">ALEXISION</h1>
+                    </div>
+                    
+                    <!-- Desktop Navigation -->
+                    <div class="hidden lg:flex items-center ml-12 space-x-1">
+                        <a href="home.html" class="px-4 py-2 rounded-lg font-medium text-gray-700 hover:text-purple-600 hover:bg-gray-100 transition-all">
+                            <i class="fas fa-home mr-2"></i>Home
+                        </a>
+                        <a href="expole.html" class="px-4 py-2 rounded-lg font-medium text-gray-700 hover:text-purple-600 hover:bg-gray-100 transition-all">
+                            <i class="fas fa-compass mr-2"></i>Explore
+                        </a>
+                        <a href="shop.html" class="px-4 py-2 rounded-lg font-medium text-purple-700 bg-purple-50">
+                            <i class="fas fa-shopping-bag mr-2"></i>Shop
+                        </a>
+                        <a href="tranding.html" class="px-4 py-2 rounded-lg font-medium text-gray-700 hover:text-purple-600 hover:bg-gray-100 transition-all">
+                            <i class="fas fa-fire mr-2"></i>Trending
+                        </a>
+                        <a href="designers.html" class="px-4 py-2 rounded-lg font-medium text-gray-700 hover:text-purple-600 hover:bg-gray-100 transition-all">
+                            <i class="fas fa-user-friends mr-2"></i>Designers
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Right Side Actions -->
+                <div class="flex items-center space-x-4">
+                    <!-- Search Bar -->
+                    <div class="hidden md:flex items-center bg-gray-100 rounded-2xl px-4 py-2 w-64">
+                        <i class="fas fa-search text-gray-400 mr-2"></i>
+                        <input type="text" placeholder="Search products..." class="bg-transparent w-full focus:outline-none text-sm">
+                    </div>
+                    
+                    <!-- Action Icons -->
+                    <div class="flex items-center space-x-3">
+                        <button class="relative p-2 rounded-xl hover:bg-gray-100 transition" id="wishlistBtn">
+                            <i class="far fa-heart text-xl text-gray-700"></i>
+                            <span class="absolute -top-1 -right-1 bg-gradient-to-r from-pink-500 to-rose-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">12</span>
+                        </button>
+                        
+                        <button class="relative p-2 rounded-xl hover:bg-gray-100 transition" id="cartBtn">
+                            <i class="fas fa-shopping-cart text-xl text-gray-700"></i>
+                            <span class="absolute -top-1 -right-1 bg-gradient-to-r from-purple-500 to-indigo-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">5</span>
+                        </button>
+                        
+                        <button class="p-2 rounded-xl hover:bg-gray-100 transition compare-btn" id="compareBtn">
+                            <i class="fas fa-balance-scale text-xl text-gray-700"></i>
+                        </button>
+                        
+                        <!-- User Profile -->
+                        <div class="relative">
+                            <button class="flex items-center space-x-2 p-1 rounded-2xl hover:bg-gray-100 transition">
+                                <div class="w-10 h-10 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 flex items-center justify-center text-white font-bold">
+                                    A
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Search -->
+        <div class="lg:hidden border-t border-gray-200 py-3 px-4">
+            <div class="flex items-center bg-gray-100 rounded-2xl px-4 py-3">
+                <i class="fas fa-search text-gray-400 mr-2"></i>
+                <input type="text" placeholder="Search products, brands..." class="bg-transparent w-full focus:outline-none">
+            </div>
+        </div>
+    </nav>
+
+    <!-- Shop Page Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Shop Header with Stats -->
+        <div class="mb-8">
+            <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between mb-8">
+                <div>
+                    <h1 class="text-3xl md:text-4xl font-heading font-bold mb-2 gradient-text">Shop Fashion</h1>
+                    <p class="text-gray-600">10,000+ curated items from top global designers</p>
+                </div>
+                
+                <div class="flex items-center space-x-4 mt-4 lg:mt-0">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold gradient-text">4.8</div>
+                        <div class="text-sm text-gray-500">Avg. Rating</div>
+                    </div>
+                    <div class="h-10 w-px bg-gray-300"></div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold gradient-text">24h</div>
+                        <div class="text-sm text-gray-500">Avg. Delivery</div>
+                    </div>
+                    <div class="h-10 w-px bg-gray-300"></div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold gradient-text">98%</div>
+                        <div class="text-sm text-gray-500">Satisfaction</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Category Chips -->
+            <div class="flex overflow-x-auto scrollbar-hidden pb-2 space-x-3">
+                <button class="category-chip active px-5 py-2.5 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-xl text-sm font-medium whitespace-nowrap">
+                    All Products
+                </button>
+                <button class="category-chip px-5 py-2.5 bg-gray-100 hover:bg-gray-200 rounded-xl text-sm font-medium whitespace-nowrap">
+                    New Arrivals
+                </button>
+                <button class="category-chip px-5 py-2.5 bg-gray-100 hover:bg-gray-200 rounded-xl text-sm font-medium whitespace-nowrap">
+                    Best Sellers
+                </button>
+                <button class="category-chip px-5 py-2.5 bg-gray-100 hover:bg-gray-200 rounded-xl text-sm font-medium whitespace-nowrap">
+                    Trending Now
+                </button>
+                <button class="category-chip px-5 py-2.5 bg-gray-100 hover:bg-gray-200 rounded-xl text-sm font-medium whitespace-nowrap">
+                    Sale
+                </button>
+                <button class="category-chip px-5 py-2.5 bg-gray-100 hover:bg-gray-200 rounded-xl text-sm font-medium whitespace-nowrap">
+                    Sustainable
+                </button>
+                <button class="category-chip px-5 py-2.5 bg-gray-100 hover:bg-gray-200 rounded-xl text-sm font-medium whitespace-nowrap">
+                    Luxury
+                </button>
+                <button class="category-chip px-5 py-2.5 bg-gray-100 hover:bg-gray-200 rounded-xl text-sm font-medium whitespace-nowrap">
+                    Streetwear
+                </button>
+            </div>
+        </div>
+        
+        <!-- Brand Showcase -->
+        <div class="mb-10">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-xl font-heading font-bold">Featured Brands</h2>
+                <a href="#" class="text-sm text-purple-600 font-medium">View all brands →</a>
+            </div>
+            
+            <div class="grid grid-cols-3 md:grid-cols-6 gap-4">
+                <div class="bg-white p-4 rounded-xl border border-gray-200 flex items-center justify-center brand-logo">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-gray-800 mb-1">GUCCI</div>
+                        <div class="text-xs text-gray-500">Luxury</div>
+                    </div>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-gray-200 flex items-center justify-center brand-logo">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-gray-800 mb-1">NIKE</div>
+                        <div class="text-xs text-gray-500">Sportswear</div>
+                    </div>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-gray-200 flex items-center justify-center brand-logo">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-gray-800 mb-1">ZARA</div>
+                        <div class="text-xs text-gray-500">Fast Fashion</div>
+                    </div>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-gray-200 flex items-center justify-center brand-logo">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-gray-800 mb-1">RALPH</div>
+                        <div class="text-xs text-gray-500">Classic</div>
+                    </div>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-gray-200 flex items-center justify-center brand-logo">
+                    <div class="text-center">
+                        <div class="text-xl font-bold text-gray-800 mb-1">COS</div>
+                        <div class="text-xs text-gray-500">Minimalist</div>
+                    </div>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-gray-200 flex items-center justify-center brand-logo">
+                    <div class="text-center">
+                        <div class="text-xl font-bold text-gray-800 mb-1">LEVI'S</div>
+                        <div class="text-xs text-gray-500">Denim</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Shop Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            <!-- Sidebar Filters -->
+            <div class="lg:col-span-1">
+                <div class="sticky top-24 space-y-6">
+                    <!-- Price Filter -->
+                    <div class="bg-white rounded-2xl p-6 border border-gray-200">
+                        <h3 class="font-heading font-bold text-lg mb-4">Price Range</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-600">Min: $0</span>
+                                <span class="text-sm text-gray-600">Max: $1000</span>
+                            </div>
+                            <input type="range" min="0" max="1000" value="500" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-purple-600" id="priceRange">
+                            <div class="flex justify-between">
+                                <span class="text-sm font-medium" id="priceMin">$50</span>
+                                <span class="text-sm font-medium" id="priceMax">$850</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Size Filter -->
+                    <div class="bg-white rounded-2xl p-6 border border-gray-200">
+                        <h3 class="font-heading font-bold text-lg mb-4">Size</h3>
+                        <div class="grid grid-cols-4 gap-2">
+                            <button class="size-option">XS</button>
+                            <button class="size-option selected">S</button>
+                            <button class="size-option">M</button>
+                            <button class="size-option">L</button>
+                            <button class="size-option">XL</button>
+                            <button class="size-option">XXL</button>
+                            <button class="size-option">28</button>
+                            <button class="size-option">30</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Color Filter -->
+                    <div class="bg-white rounded-2xl p-6 border border-gray-200">
+                        <h3 class="font-heading font-bold text-lg mb-4">Color</h3>
+                        <div class="flex flex-wrap gap-3">
+                            <div class="color-option selected" style="background-color: #000000;" data-color="black"></div>
+                            <div class="color-option" style="background-color: #FFFFFF; border: 1px solid #E5E7EB;" data-color="white"></div>
+                            <div class="color-option" style="background-color: #DC2626;" data-color="red"></div>
+                            <div class="color-option" style="background-color: #2563EB;" data-color="blue"></div>
+                            <div class="color-option" style="background-color: #16A34A;" data-color="green"></div>
+                            <div class="color-option" style="background-color: #7C3AED;" data-color="purple"></div>
+                            <div class="color-option" style="background-color: #EA580C;" data-color="orange"></div>
+                            <div class="color-option" style="background-color: #FBBF24;" data-color="yellow"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Material Filter -->
+                    <div class="bg-white rounded-2xl p-6 border border-gray-200">
+                        <h3 class="font-heading font-bold text-lg mb-4">Material</h3>
+                        <div class="space-y-3">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="rounded text-purple-600 focus:ring-purple-500">
+                                <span class="ml-3 text-sm">Cotton</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="rounded text-purple-600 focus:ring-purple-500" checked>
+                                <span class="ml-3 text-sm">Wool</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="rounded text-purple-600 focus:ring-purple-500">
+                                <span class="ml-3 text-sm">Silk</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="rounded text-purple-600 focus:ring-purple-500" checked>
+                                <span class="ml-3 text-sm">Leather</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="rounded text-purple-600 focus:ring-purple-500">
+                                <span class="ml-3 text-sm">Linen</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Special Offers -->
+                    <div class="bg-gradient-to-r from-cyan-500 to-blue-500 rounded-2xl p-6 text-white">
+                        <h3 class="font-heading font-bold text-lg mb-3">Special Offer</h3>
+                        <p class="text-sm mb-4">Get 20% off on your first purchase. Use code:</p>
+                        <div class="bg-white/20 rounded-lg p-3 mb-4">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono font-bold">WELCOME20</span>
+                                <button class="text-xs bg-white text-cyan-700 px-3 py-1 rounded hover:bg-gray-100">
+                                    Copy
+                                </button>
+                            </div>
+                        </div>
+                        <p class="text-xs opacity-90">Valid until Dec 31, 2023</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product Grid -->
+            <div class="lg:col-span-3">
+                <!-- Sort and View Controls -->
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                    <div class="text-gray-600">
+                        Showing <span class="font-bold text-gray-900">48</span> of <span class="font-bold text-gray-900">1,248</span> products
+                    </div>
+                    
+                    <div class="flex items-center space-x-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-sm text-gray-600">Sort by:</span>
+                            <select class="bg-gray-100 border-0 rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none">
+                                <option>Featured</option>
+                                <option>Best Selling</option>
+                                <option>Price: Low to High</option>
+                                <option>Price: High to Low</option>
+                                <option>Newest Arrivals</option>
+                                <option>Customer Reviews</option>
+                            </select>
+                        </div>
+                        
+                        <div class="flex items-center bg-gray-100 rounded-xl p-1">
+                            <button class="px-3 py-2 rounded-lg bg-white shadow-sm">
+                                <i class="fas fa-th-large"></i>
+                            </button>
+                            <button class="px-3 py-2 rounded-lg">
+                                <i class="fas fa-list"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+                    <!-- Product 1 -->
+                    <div class="bg-white rounded-2xl overflow-hidden border border-gray-200 card-hover">
+                        <div class="relative product-image-container">
+                            <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 class="w-full h-64 object-cover" alt="Product">
+                            <div class="price-badge">
+                                <div class="px-3 py-1 bg-gradient-to-r from-rose-500 to-pink-500 text-white text-xs font-medium rounded-full">
+                                    -25%
+                                </div>
+                            </div>
+                            <button class="w-10 h-10 rounded-full glass-effect flex items-center justify-center hover:scale-110 transition absolute top-4 right-4 wishlist-btn">
+                                <i class="far fa-heart text-xl"></i>
+                            </button>
+                            <button class="quick-view-btn px-4 py-2 bg-white text-gray-800 rounded-lg font-medium hover:bg-gray-100 transition">
+                                Quick View
+                            </button>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-start justify-between mb-2">
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">Urban Minimalist Set</h4>
+                                    <p class="text-gray-500 text-sm">Premium cotton blend</p>
+                                </div>
+                                <button class="text-gray-400 hover:text-gray-600">
+                                    <i class="fas fa-share-alt"></i>
+                                </button>
+                            </div>
+                            <div class="flex items-center mb-4">
+                                <div class="flex items-center mr-2">
+                                    <i class="fas fa-star text-yellow-400 text-sm mr-1"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm mr-1"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm mr-1"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm mr-1"></i>
+                                    <i class="fas fa-star-half-alt text-yellow-400 text-sm"></i>
+                                </div>
+                                <span class="text-sm text-gray-500">(128)</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="font-bold text-xl">$129</span>
+                                    <span class="text-gray-400 line-through text-sm ml-2">$172</span>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <button class="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition">
+                                        <i class="fas fa-eye text-gray-600"></i>
+                                    </button>
+                                    <button class="w-9 h-9 rounded-full bg-purple-600 text-white flex items-center justify-center hover:bg-purple-700 transition add-to-cart-btn">
+                                        <i class="fas fa-shopping-cart"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 2 -->
+                    <div class="bg-white rounded-2xl overflow-hidden border border-gray-200 card-hover">
+                        <div class="relative product-image-container">
+                            <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 class="w-full h-64 object-cover" alt="Product">
+                            <div class="price-badge">
+                                <div class="px-3 py-1 bg-gradient-to-r from-purple-500 to-indigo-500 text-white text-xs font-medium rounded-full">
+                                    NEW
+                                </div>
+                            </div>
+                            <div class="absolute top-4 right-4 flex flex-col space-y-2">
+                                <button class="w-10 h-10 rounded-full glass-effect flex items-center justify-center hover:scale-110 transition wishlist-btn">
+                                    <i class="far fa-heart text-xl"></i>
+                                </button>
+                                <button class="w-10 h-10 rounded-full glass-effect flex items-center justify-center hover:scale-110 transition compare-product-btn">
+                                    <i class="fas fa-balance-scale"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-start justify-between mb-2">
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">Summer Linen Dress</h4>
+                                    <p class="text-gray-500 text-sm">Breathable linen fabric</p>
+                                </div>
+                                <span class="trending-badge px-2 py-1 bg-pink-100 text-pink-800 text-xs font-medium rounded">TRENDING</span>
+                            </div>
+                            <div class="flex items-center mb-4">
+                                <div class="flex items-center mr-2">
+                                    <i class="fas fa-star text-yellow-400 text-sm mr-1"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm mr-1"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm mr-1"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm mr-1"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                </div>
+                                <span class="text-sm text-gray-500">(89)</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="font-bold text-xl">$89</span>
+                                </div>
+                                <div class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">
+                                    In Stock
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 3 -->
+                    <div class="bg-white rounded-2xl overflow-hidden border border-gray-200 card-hover">
+                        <div class="relative product-image-container">
+                            <img src="https://images.unsplash.com/photo-1536766820879-059fec98ec0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 class="w-full h-64 object-cover" alt="Product">
+                            <div class="price-badge">
+                                <div class="discount-tag px-3 py-1 bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xs font-medium">
+                                    LIMITED
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-start justify-between mb-2">
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">Designer Blazer</h4>
+                                    <p class="text-gray-500 text-sm">Italian wool, tailored fit</p>
+                                </div>
+                                <button class="text-gray-400 hover:text-gray-600">
+                                    <i class="fas fa-share-alt"></i>
+                                </button>
+                            </div>
+                            <div class="flex items-center mb-4">
+                                <div class="flex items-center mr-2">
+                                    <i class="fas fa-star text-yellow-400 text-sm mr-1"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm mr-1"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm mr-1"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm mr-1"></i>
+                                    <i class="fas fa-star-half-alt text-yellow-400 text-sm"></i>
+                                </div>
+                                <span class="text-sm text-gray-500">(204)</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="font-bold text-xl">$299</span>
+                                </div>
+                                <div class="text-xs bg-yellow-100 text-yellow-800 px-2 py-1 rounded">
+                                    3 Left
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 4 -->
+                    <div class="bg-white rounded-2xl overflow-hidden border border-gray-200 card-hover">
+                        <div class="relative product-image-container">
+                            <img src="https://images.unsplash.com/photo-1544441893-675973e31985?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 class="w-full h-64 object-cover" alt="Product">
+                            <div class="price-badge">
+                                <div class="px-3 py-1 bg-gradient-to-r from-cyan-500 to-blue-500 text-white text-xs font-medium rounded-full">
+                                    LUXURY
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-start justify-between mb-2">
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">Leather Handbag</h4>
+                                    <p class="text-gray-500 text-sm">Genuine leather, handmade</p>
+                                </div>
+                                <span class="px-2 py-1 bg-purple-100 text-purple-800 text-xs font-medium rounded">BESTSELLER</span>
+                            </div>
+                            <div class="flex items-center mb-4">
+                                <div class="flex items-center mr-2">
+                                    <i class="fas fa-star text-yellow-400 text-sm mr-1"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm mr-1"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm mr-1"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm mr-1"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                </div>
+                                <span class="text-sm text-gray-500">(312)</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="font-bold text-xl">$450</span>
+                                </div>
+                                <button class="px-4 py-2 bg-gray-100 rounded-lg font-medium hover:bg-gray-200 transition">
+                                    Select Options
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 5 -->
+                    <div class="bg-white rounded-2xl overflow-hidden border border-gray-200 card-hover">
+                        <div class="relative product-image-container">
+                            <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 class="w-full h-64 object-cover" alt="Product">
+                            <div class="price-badge">
+                                <div class="px-3 py-1 bg-gradient-to-r from-emerald-500 to-green-500 text-white text-xs font-medium rounded-full">
+                                    SUSTAINABLE
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-start justify-between mb-2">
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">Organic Cotton Tee</h4>
+                                    <p class="text-gray-500 text-sm">100% organic, eco-friendly</p>
+                                </div>
+                                <button class="text-gray-400 hover:text-gray-600">
+                                    <i class="fas fa-share-alt"></i>
+                                </button>
+                            </div>
+                            <div class="flex items-center mb-4">
+                                <div class="flex items-center mr-2">
+                                    <i class="fas fa-star text-yellow-400 text-sm mr-1"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm mr-1"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm mr-1"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm mr-1"></i>
+                                    <i class="far fa-star text-yellow-400 text-sm"></i>
+                                </div>
+                                <span class="text-sm text-gray-500">(76)</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="font-bold text-xl">$42</span>
+                                    <span class="text-gray-400 line-through text-sm ml-2">$60</span>
+                                </div>
+                                <div class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">
+                                    In Stock
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 6 -->
+                    <div class="bg-white rounded-2xl overflow-hidden border border-gray-200 card-hover">
+                        <div class="relative product-image-container">
+                            <img src="https://images.unsplash.com/photo-1518655048521-f130df041f66?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 class="w-full h-64 object-cover" alt="Product">
+                            <div class="price-badge">
+                                <div class="px-3 py-1 bg-gradient-to-r from-violet-500 to-purple-500 text-white text-xs font-medium rounded-full">
+                                    SALE
+                                </div>
+                            </div>
+                            <div class="absolute top-4 right-4">
+                                <button class="w-10 h-10 rounded-full glass-effect flex items-center justify-center hover:scale-110 transition wishlist-btn">
+                                    <i class="fas fa-heart text-xl text-pink-500"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-start justify-between mb-2">
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">Athleisure Set</h4>
+                                    <p class="text-gray-500 text-sm">Moisture-wicking, active</p>
+                                </div>
+                                <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs font-medium rounded">NEW</span>
+                            </div>
+                            <div class="flex items-center mb-4">
+                                <div class="flex items-center mr-2">
+                                    <i class="fas fa-star text-yellow-400 text-sm mr-1"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm mr-1"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm mr-1"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm mr-1"></i>
+                                    <i class="far fa-star text-yellow-400 text-sm"></i>
+                                </div>
+                                <span class="text-sm text-gray-500">(43)</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="font-bold text-xl">$78</span>
+                                </div>
+                                <button class="px-4 py-2 bg-gray-100 rounded-lg font-medium hover:bg-gray-200 transition">
+                                    Quick View
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Load More Button -->
+                <div class="flex justify-center mb-12">
+                    <button class="px-8 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-xl font-medium hover:shadow-lg transition">
+                        Load More Products
+                    </button>
+                </div>
+                
+                <!-- Collection Showcase -->
+                <div class="mb-12">
+                    <h2 class="text-xl font-heading font-bold mb-6">Featured Collections</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <a href="#" class="collection-card h-64 flex items-end p-8" 
+                           style="background-image: url('https://images.unsplash.com/photo-1445205170230-053b83016050?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80'); background-size: cover; background-position: center;">
+                            <div class="relative z-10 text-white">
+                                <h3 class="text-2xl font-bold mb-2">Winter Collection 2023</h3>
+                                <p class="text-white/90 mb-4">Cozy essentials for the cold season</p>
+                                <span class="text-sm font-medium bg-white/20 px-3 py-1 rounded-full">Shop Now →</span>
+                            </div>
+                        </a>
+                        
+                        <a href="#" class="collection-card h-64 flex items-end p-8"
+                           style="background-image: url('https://images.unsplash.com/photo-1469334031218-e382a71b716b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80'); background-size: cover; background-position: center;">
+                            <div class="relative z-10 text-white">
+                                <h3 class="text-2xl font-bold mb-2">Minimalist Essentials</h3>
+                                <p class="text-white/90 mb-4">Timeless pieces for everyday wear</p>
+                                <span class="text-sm font-medium bg-white/20 px-3 py-1 rounded-full">Shop Now →</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Flash Deal Banner -->
+                <div class="bg-gradient-to-r from-purple-600 to-pink-600 rounded-2xl p-8 text-white mb-12 relative overflow-hidden">
+                    <div class="relative z-10">
+                        <div class="flex flex-col md:flex-row items-center justify-between">
+                            <div class="mb-6 md:mb-0">
+                                <span class="bg-white/20 text-white text-sm font-medium px-4 py-1.5 rounded-full">FLASH DEAL</span>
+                                <h3 class="text-2xl font-bold mt-4 mb-2">Weekend Sale</h3>
+                                <p class="text-white/90 mb-6">Up to 60% off selected items</p>
+                                <div class="flex items-center space-x-4">
+                                    <div class="text-center">
+                                        <div class="text-2xl font-bold deal-countdown" id="dealHours">23</div>
+                                        <p class="text-sm opacity-90">Hours</p>
+                                    </div>
+                                    <div class="text-2xl">:</div>
+                                    <div class="text-center">
+                                        <div class="text-2xl font-bold deal-countdown" id="dealMinutes">59</div>
+                                        <p class="text-sm opacity-90">Minutes</p>
+                                    </div>
+                                    <div class="text-2xl">:</div>
+                                    <div class="text-center">
+                                        <div class="text-2xl font-bold deal-countdown" id="dealSeconds">59</div>
+                                        <p class="text-sm opacity-90">Seconds</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <button class="px-8 py-3 bg-white text-purple-700 font-semibold rounded-xl hover:bg-gray-100 transition">
+                                    Shop Sale Items
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute -right-12 -bottom-12 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-10">
+                <!-- Company Info -->
+                <div class="lg:col-span-2">
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 rounded-xl gradient-bg flex items-center justify-center mr-3">
+                            <i class="fas fa-crown text-white"></i>
+                        </div>
+                        <h2 class="text-2xl font-heading font-bold">ALEXISION</h2>
+                    </div>
+                    <p class="text-gray-400 mb-6 max-w-md">
+                        AI-powered fashion discovery platform. Personalizing your style journey with cutting-edge technology and curated collections.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-gray-700 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-gray-700 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-gray-700 transition">
+                            <i class="fab fa-pinterest"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-gray-700 transition">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-heading font-bold text-lg mb-6">Shop</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Women's Fashion</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Men's Fashion</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Accessories</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Shoes & Footwear</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">New Arrivals</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Company -->
+                <div>
+                    <h4 class="font-heading font-bold text-lg mb-6">Company</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Careers</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Press & Media</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Sustainability</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Affiliate Program</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Support -->
+                <div>
+                    <h4 class="font-heading font-bold text-lg mb-6">Support</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Help Center</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Contact Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Shipping Info</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Returns & Exchanges</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Size Guide</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Divider -->
+            <div class="border-t border-gray-800 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <div class="text-gray-500 text-sm mb-4 md:mb-0">
+                        © 2023 Alexision. All rights reserved.
+                    </div>
+                    
+                    <div class="flex space-x-6 text-sm">
+                        <a href="#" class="text-gray-500 hover:text-white transition">Privacy Policy</a>
+                        <a href="#" class="text-gray-500 hover:text-white transition">Terms of Service</a>
+                        <a href="#" class="text-gray-500 hover:text-white transition">Cookie Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Compare Products Modal -->
+    <div id="compareModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-[60] p-4">
+        <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto compare-modal">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-heading font-bold">Compare Products (3)</h3>
+                    <button class="text-gray-500 hover:text-gray-700" onclick="closeCompareModal()">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                    <!-- Product 1 -->
+                    <div class="border border-gray-200 rounded-xl p-4">
+                        <div class="flex justify-between items-start mb-3">
+                            <h4 class="font-bold">Urban Minimalist Set</h4>
+                            <button class="text-gray-400 hover:text-red-500">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="bg-gray-100 h-40 rounded-lg mb-3"></div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-600">Price:</span>
+                                <span class="font-bold">$129</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-600">Rating:</span>
+                                <span class="flex items-center">
+                                    <i class="fas fa-star text-yellow-400 text-sm mr-1"></i>
+                                    4.8
+                                </span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-600">Material:</span>
+                                <span class="text-sm">Cotton Blend</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 2 -->
+                    <div class="border border-gray-200 rounded-xl p-4">
+                        <div class="flex justify-between items-start mb-3">
+                            <h4 class="font-bold">Summer Linen Dress</h4>
+                            <button class="text-gray-400 hover:text-red-500">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="bg-gray-100 h-40 rounded-lg mb-3"></div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-600">Price:</span>
+                                <span class="font-bold">$89</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-600">Rating:</span>
+                                <span class="flex items-center">
+                                    <i class="fas fa-star text-yellow-400 text-sm mr-1"></i>
+                                    4.9
+                                </span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-600">Material:</span>
+                                <span class="text-sm">Linen</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 3 -->
+                    <div class="border border-gray-200 rounded-xl p-4">
+                        <div class="flex justify-between items-start mb-3">
+                            <h4 class="font-bold">Designer Blazer</h4>
+                            <button class="text-gray-400 hover:text-red-500">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="bg-gray-100 h-40 rounded-lg mb-3"></div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-600">Price:</span>
+                                <span class="font-bold">$299</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-600">Rating:</span>
+                                <span class="flex items-center">
+                                    <i class="fas fa-star text-yellow-400 text-sm mr-1"></i>
+                                    4.7
+                                </span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-600">Material:</span>
+                                <span class="text-sm">Italian Wool</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex justify-end">
+                    <button class="px-6 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-xl font-medium hover:shadow-lg transition">
+                        Clear All Comparison
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Price range functionality
+            const priceRange = document.getElementById('priceRange');
+            const priceMin = document.getElementById('priceMin');
+            const priceMax = document.getElementById('priceMax');
+            
+            if (priceRange) {
+                function updatePriceDisplay() {
+                    const value = parseInt(priceRange.value);
+                    const minVal = Math.max(0, value - 200);
+                    const maxVal = Math.min(1000, value + 200);
+                    
+                    priceMin.textContent = `$${minVal}`;
+                    priceMax.textContent = `$${maxVal}`;
+                }
+                
+                priceRange.addEventListener('input', updatePriceDisplay);
+                updatePriceDisplay();
+            }
+            
+            // Category chips functionality
+            document.querySelectorAll('.category-chip').forEach(chip => {
+                chip.addEventListener('click', function() {
+                    document.querySelectorAll('.category-chip').forEach(c => c.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show toast notification
+                    const category = this.textContent.trim();
+                    showToast(`Filtering by: ${category}`);
+                });
+            });
+            
+            // Color selection
+            document.querySelectorAll('.color-option').forEach(color => {
+                color.addEventListener('click', function() {
+                    document.querySelectorAll('.color-option').forEach(c => c.classList.remove('selected'));
+                    this.classList.add('selected');
+                    
+                    const colorName = this.getAttribute('data-color');
+                    showToast(`Selected color: ${colorName}`);
+                });
+            });
+            
+            // Size selection
+            document.querySelectorAll('.size-option').forEach(size => {
+                size.addEventListener('click', function() {
+                    document.querySelectorAll('.size-option').forEach(s => s.classList.remove('selected'));
+                    this.classList.add('selected');
+                    
+                    const sizeName = this.textContent;
+                    showToast(`Selected size: ${sizeName}`);
+                });
+            });
+            
+            // Wishlist buttons
+            document.querySelectorAll('.wishlist-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const icon = this.querySelector('i');
+                    
+                    if (icon.classList.contains('far')) {
+                        icon.classList.remove('far');
+                        icon.classList.add('fas');
+                        icon.style.color = '#EC4899';
+                        this.classList.add('active');
+                        
+                        // Update wishlist count
+                        const wishlistBadge = document.querySelector('#wishlistBtn span');
+                        if (wishlistBadge) {
+                            let count = parseInt(wishlistBadge.textContent);
+                            wishlistBadge.textContent = count + 1;
+                            
+                            // Animate the badge
+                            wishlistBadge.style.transform = 'scale(1.3)';
+                            setTimeout(() => {
+                                wishlistBadge.style.transform = 'scale(1)';
+                            }, 300);
+                        }
+                        
+                        showToast('Added to wishlist!');
+                    } else {
+                        icon.classList.remove('fas');
+                        icon.classList.add('far');
+                        icon.style.color = '';
+                        this.classList.remove('active');
+                        
+                        // Update wishlist count
+                        const wishlistBadge = document.querySelector('#wishlistBtn span');
+                        if (wishlistBadge) {
+                            let count = parseInt(wishlistBadge.textContent);
+                            wishlistBadge.textContent = Math.max(0, count - 1);
+                        }
+                        
+                        showToast('Removed from wishlist');
+                    }
+                });
+            });
+            
+            // Add to cart buttons
+            document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    
+                    // Create ripple effect
+                    const ripple = document.createElement('span');
+                    const rect = this.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    const x = e.clientX - rect.left - size / 2;
+                    const y = e.clientY - rect.top - size / 2;
+                    
+                    ripple.style.cssText = `
+                        position: absolute;
+                        border-radius: 50%;
+                        background: rgba(124, 58, 237, 0.3);
+                        transform: scale(0);
+                        animation: ripple 0.6s linear;
+                        width: ${size}px;
+                        height: ${size}px;
+                        top: ${y}px;
+                        left: ${x}px;
+                    `;
+                    
+                    this.appendChild(ripple);
+                    
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                    
+                    // Update cart count
+                    const cartBadge = document.querySelector('#cartBtn span');
+                    if (cartBadge) {
+                        let count = parseInt(cartBadge.textContent);
+                        cartBadge.textContent = count + 1;
+                        
+                        // Animate the badge
+                        cartBadge.style.transform = 'scale(1.3)';
+                        setTimeout(() => {
+                            cartBadge.style.transform = 'scale(1)';
+                        }, 300);
+                    }
+                    
+                    // Show success message
+                    const productCard = this.closest('.card-hover');
+                    const productName = productCard.querySelector('h4').textContent;
+                    showToast(`Added "${productName}" to cart!`);
+                });
+            });
+            
+            // Quick view buttons
+            document.querySelectorAll('.quick-view-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const productCard = this.closest('.card-hover');
+                    const productName = productCard.querySelector('h4').textContent;
+                    const productPrice = productCard.querySelector('.text-xl').textContent;
+                    
+                    showQuickViewModal(productName, productPrice);
+                });
+            });
+            
+            // Compare button functionality
+            const compareBtn = document.getElementById('compareBtn');
+            const compareModal = document.getElementById('compareModal');
+            
+            if (compareBtn && compareModal) {
+                compareBtn.addEventListener('click', function() {
+                    compareModal.classList.remove('hidden');
+                    compareModal.classList.add('flex');
+                });
+            }
+            
+            // Compare product buttons
+            document.querySelectorAll('.compare-product-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const productCard = this.closest('.card-hover');
+                    const productName = productCard.querySelector('h4').textContent;
+                    
+                    showToast(`Added "${productName}" to comparison`);
+                    
+                    // If compare modal is not open, open it
+                    if (compareModal.classList.contains('hidden')) {
+                        compareModal.classList.remove('hidden');
+                        compareModal.classList.add('flex');
+                    }
+                });
+            });
+            
+            // Flash deal countdown
+            function updateDealCountdown() {
+                const now = new Date();
+                const endTime = new Date(now.getTime() + 24 * 60 * 60 * 1000); // 24 hours from now
+                
+                function update() {
+                    const currentTime = new Date();
+                    const timeLeft = endTime - currentTime;
+                    
+                    if (timeLeft <= 0) {
+                        document.getElementById('dealHours').textContent = '00';
+                        document.getElementById('dealMinutes').textContent = '00';
+                        document.getElementById('dealSeconds').textContent = '00';
+                        return;
+                    }
+                    
+                    const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+                    
+                    document.getElementById('dealHours').textContent = hours.toString().padStart(2, '0');
+                    document.getElementById('dealMinutes').textContent = minutes.toString().padStart(2, '0');
+                    document.getElementById('dealSeconds').textContent = seconds.toString().padStart(2, '0');
+                }
+                
+                update();
+                setInterval(update, 1000);
+            }
+            
+            updateDealCountdown();
+            
+            // Load more button
+            const loadMoreBtn = document.querySelector('button:contains("Load More Products")');
+            if (loadMoreBtn) {
+                loadMoreBtn.addEventListener('click', function() {
+                    showToast('Loading more products...');
+                    // In a real app, this would fetch more products via AJAX
+                    setTimeout(() => {
+                        showToast('12 more products loaded!');
+                    }, 1000);
+                });
+            }
+            
+            // Brand logo hover effects
+            document.querySelectorAll('.brand-logo').forEach(logo => {
+                logo.addEventListener('mouseenter', function() {
+                    this.style.filter = 'grayscale(0%)';
+                    this.style.opacity = '1';
+                });
+                
+                logo.addEventListener('mouseleave', function() {
+                    if (!this.classList.contains('active')) {
+                        this.style.filter = 'grayscale(100%)';
+                        this.style.opacity = '0.7';
+                    }
+                });
+                
+                logo.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.querySelectorAll('.brand-logo').forEach(l => {
+                        l.classList.remove('active');
+                        l.style.filter = 'grayscale(100%)';
+                        l.style.opacity = '0.7';
+                    });
+                    
+                    this.classList.add('active');
+                    this.style.filter = 'grayscale(0%)';
+                    this.style.opacity = '1';
+                    
+                    const brandName = this.querySelector('.text-2xl, .text-xl').textContent;
+                    showToast(`Filtering by brand: ${brandName}`);
+                });
+            });
+            
+            // Share buttons
+            document.querySelectorAll('.fa-share-alt').forEach(shareBtn => {
+                shareBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const productCard = this.closest('.card-hover');
+                    const productName = productCard.querySelector('h4').textContent;
+                    
+                    showToast(`Share "${productName}" via social media`);
+                });
+            });
+        });
+        
+        // Toast notification function
+        function showToast(message) {
+            // Remove existing toast
+            const existingToast = document.querySelector('.custom-toast');
+            if (existingToast) existingToast.remove();
+            
+            // Create toast
+            const toast = document.createElement('div');
+            toast.className = 'custom-toast fixed bottom-24 right-6 bg-gray-900 text-white px-6 py-3 rounded-xl shadow-2xl z-50 max-w-sm';
+            toast.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas fa-check-circle text-green-400 mr-3"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            // Animate in
+            toast.style.opacity = '0';
+            toast.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                toast.style.transition = 'opacity 0.3s, transform 0.3s';
+                toast.style.opacity = '1';
+                toast.style.transform = 'translateY(0)';
+            }, 10);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    if (toast.parentNode) {
+                        toast.parentNode.removeChild(toast);
+                    }
+                }, 300);
+            }, 3000);
+        }
+        
+        // Quick view modal function
+        function showQuickViewModal(productName, productPrice) {
+            // Remove existing modal
+            const existingModal = document.querySelector('.quick-view-modal');
+            if (existingModal) existingModal.remove();
+            
+            // Create modal
+            const modal = document.createElement('div');
+            modal.className = 'quick-view-modal fixed inset-0 bg-black/50 flex items-center justify-center z-[55] p-4';
+            modal.innerHTML = `
+                <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-xl font-heading font-bold">${productName}</h3>
+                            <button class="text-gray-500 hover:text-gray-700" onclick="this.closest('.quick-view-modal').remove()">
+                                <i class="fas fa-times text-xl"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="bg-gray-100 rounded-xl h-80"></div>
+                            <div>
+                                <div class="flex items-center mb-4">
+                                    <div class="text-3xl font-bold">${productPrice}</div>
+                                    <div class="ml-4 px-3 py-1 bg-gradient-to-r from-rose-500 to-pink-500 text-white text-sm font-medium rounded-full">
+                                        -25%
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center mb-6">
+                                    <div class="flex items-center mr-2">
+                                        <i class="fas fa-star text-yellow-400"></i>
+                                        <i class="fas fa-star text-yellow-400"></i>
+                                        <i class="fas fa-star text-yellow-400"></i>
+                                        <i class="fas fa-star text-yellow-400"></i>
+                                        <i class="fas fa-star-half-alt text-yellow-400"></i>
+                                    </div>
+                                    <span class="text-gray-600">(128 reviews)</span>
+                                </div>
+                                
+                                <p class="text-gray-600 mb-6">This premium minimalist set combines comfort and style with high-quality cotton blend fabric. Perfect for urban environments and casual occasions.</p>
+                                
+                                <div class="space-y-6">
+                                    <div>
+                                        <p class="font-medium mb-3">Color</p>
+                                        <div class="flex flex-wrap gap-3">
+                                            <div class="color-option selected" style="background-color: #000000;"></div>
+                                            <div class="color-option" style="background-color: #FFFFFF; border: 1px solid #E5E7EB;"></div>
+                                            <div class="color-option" style="background-color: #7C3AED;"></div>
+                                            <div class="color-option" style="background-color: #DC2626;"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <p class="font-medium mb-3">Size</p>
+                                        <div class="flex flex-wrap gap-2">
+                                            <button class="size-option">XS</button>
+                                            <button class="size-option selected">S</button>
+                                            <button class="size-option">M</button>
+                                            <button class="size-option">L</button>
+                                            <button class="size-option">XL</button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-center space-x-4">
+                                        <div class="flex items-center border border-gray-300 rounded-lg">
+                                            <button class="px-4 py-2 text-gray-600 hover:bg-gray-100">-</button>
+                                            <span class="px-4 py-2">1</span>
+                                            <button class="px-4 py-2 text-gray-600 hover:bg-gray-100">+</button>
+                                        </div>
+                                        
+                                        <button class="flex-1 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-xl font-medium hover:shadow-lg transition">
+                                            Add to Cart
+                                        </button>
+                                        
+                                        <button class="w-12 h-12 rounded-xl bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition wishlist-btn">
+                                            <i class="far fa-heart text-xl"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // Close modal on background click
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.remove();
+                }
+            });
+            
+            // Add event listeners inside modal
+            setTimeout(() => {
+                // Color selection in modal
+                modal.querySelectorAll('.color-option').forEach(color => {
+                    color.addEventListener('click', function() {
+                        modal.querySelectorAll('.color-option').forEach(c => c.classList.remove('selected'));
+                        this.classList.add('selected');
+                    });
+                });
+                
+                // Size selection in modal
+                modal.querySelectorAll('.size-option').forEach(size => {
+                    size.addEventListener('click', function() {
+                        modal.querySelectorAll('.size-option').forEach(s => s.classList.remove('selected'));
+                        this.classList.add('selected');
+                    });
+                });
+                
+                // Wishlist button in modal
+                const wishlistBtn = modal.querySelector('.wishlist-btn');
+                if (wishlistBtn) {
+                    wishlistBtn.addEventListener('click', function() {
+                        const icon = this.querySelector('i');
+                        if (icon.classList.contains('far')) {
+                            icon.classList.remove('far');
+                            icon.classList.add('fas');
+                            icon.style.color = '#EC4899';
+                            showToast('Added to wishlist!');
+                        } else {
+                            icon.classList.remove('fas');
+                            icon.classList.add('far');
+                            icon.style.color = '';
+                            showToast('Removed from wishlist');
+                        }
+                    });
+                }
+            }, 10);
+        }
+        
+        // Close compare modal function
+        function closeCompareModal() {
+            const compareModal = document.getElementById('compareModal');
+            if (compareModal) {
+                compareModal.classList.add('hidden');
+                compareModal.classList.remove('flex');
+            }
+        }
+        
+        // Add CSS for animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+            
+            .custom-toast {
+                animation: slideInRight 0.3s ease;
+            }
+            
+            @keyframes slideInRight {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
